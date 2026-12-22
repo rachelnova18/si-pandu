@@ -4,22 +4,22 @@
    ===================================================== */
 
 :root {
-  --admin-bg-base: #0b1916;
-  --admin-bg-surface: #112621;
-  --admin-bg-card: rgba(22, 51, 44, 0.65);
-  --admin-bg-hover: rgba(255, 255, 255, 0.04);
+  --admin-bg-base: #081d2e;
+  --admin-bg-surface: #0b263e;
+  --admin-bg-card: rgba(11, 38, 62, 0.75);
+  --admin-bg-hover: rgba(255, 255, 255, 0.05);
   --admin-border: rgba(255, 255, 255, 0.08);
-  --admin-border-gold: rgba(212, 176, 123, 0.35);
-  
-  --gold-accent: #d4b07b;
-  --gold-light: #edd2a8;
-  --teal-accent: #2dd4bf;
-  --blue-accent: #60a5fa;
+  --admin-border-gold: rgba(245, 166, 35, 0.35);
+
+  --gold-accent: #f5a623;
+  --gold-light: #fef08a;
+  --teal-accent: #00a887;
+  --blue-accent: #29b6f6;
   --red-accent: #f87171;
   --text-main: #ffffff;
   --text-sub: #e5edf5;
   --text-dim: #94a3b8;
-  
+
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-serif: 'Playfair Display', Georgia, serif;
 }
@@ -291,8 +291,15 @@ body.admin-body {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Page Header */
@@ -664,6 +671,58 @@ body.admin-body {
   object-fit: cover;
 }
 
+.preview-hero-img-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.btn-mode-pill {
+  padding: 8px 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  border-radius: 9999px;
+  color: #cbd5e1;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-mode-pill:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.btn-mode-pill.active {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  color: #ffffff;
+  border-color: #38bdf8;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.4);
+}
+
+.video-preset-btn {
+  padding: 5px 12px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 6px;
+  color: #38bdf8;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.video-preset-btn:hover {
+  background: rgba(56, 189, 248, 0.25);
+  color: #ffffff;
+  border-color: #38bdf8;
+}
+
 .preview-live-label {
   font-size: 0.74rem;
   color: var(--teal-accent);
@@ -761,8 +820,15 @@ body.admin-body {
 }
 
 @keyframes modalPop {
-  from { opacity: 0; transform: scale(0.96); }
-  to { opacity: 1; transform: scale(1); }
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .admin-modal-header {
@@ -809,7 +875,7 @@ body.admin-body {
   border-radius: 10px;
   font-size: 0.88rem;
   font-weight: 600;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
   transform: translateY(80px);
   opacity: 0;
   transition: all 0.3s ease;
@@ -828,9 +894,11 @@ body.admin-body {
   .stats-metrics-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .hero-editor-grid {
     grid-template-columns: 1fr;
   }
+
   .quick-actions-row {
     grid-template-columns: 1fr;
   }
@@ -840,13 +908,16 @@ body.admin-body {
   .admin-topbar {
     padding: 0 16px;
   }
+
   .sidebar-toggle-btn {
     display: inline-block;
   }
+
   .admin-clock-box,
   .topbar-btn-web span {
     display: none;
   }
+
   .admin-sidebar {
     position: fixed;
     top: 68px;
@@ -855,18 +926,23 @@ body.admin-body {
     z-index: 99;
     transition: left 0.3s ease;
   }
+
   .admin-sidebar.open {
     left: 0;
   }
+
   .admin-main {
     padding: 20px 16px;
   }
+
   .stats-metrics-grid {
     grid-template-columns: 1fr;
   }
+
   .admin-form-row {
     grid-template-columns: 1fr;
   }
+
   .facilities-checkbox-grid {
     grid-template-columns: 1fr;
   }
@@ -1016,4 +1092,3 @@ body.admin-body {
   height: 15px;
   cursor: pointer;
 }
-

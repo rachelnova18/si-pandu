@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadwal Kapal & Panduan Rute - Si-PANDU Banggai Laut</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Italiana&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/leaflet.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+  <!-- =====================================================
+       TOP NAVBAR HORIZONTAL (ALA SAILEY TEMPLATE)
+       ===================================================== -->
+  <header class="main-header" id="mainHeader">
+    <div class="nav-container">
+
+      <!-- Sisi Kiri: Logo Brand & Nama -->
+      <div class="nav-left">
+        <a href="index.html" class="nav-brand-wrap" aria-label="SI-PANDU Banggai Laut">
+          <img src="assets/img/logo-banggai-laut.jpg" alt="Logo Banggai Laut" class="nav-brand-img">
+          <span class="nav-brand-title">SI-PANDU</span>
+        </a>
+      </div>
+
+      <!-- Bagian Tengah: Horizontal Menu Navigasi Langsung -->
+      <nav class="nav-menu-horizontal" id="navMenuHorizontal" aria-label="Menu Navigasi Utama">
+        <a href="index.html" class="nav-link-item" data-i18n="navHome">Beranda</a>
+        <a href="destinasi.html" class="nav-link-item" data-i18n="navDestinasi">Destinasi</a>
+        <a href="panduan.html" class="nav-link-item active" data-i18n="navJadwalKapal">Rute & Kapal</a>
+      </nav>
+
+      <!-- Sisi Kanan: Language Switcher, CTA Button, dan Tombol Hamburger Mobile -->
+      <div class="nav-right">
+        <div class="nav-lang" id="navLang">
+          <button type="button" class="lang-badge active" data-lang="id" aria-label="Bahasa Indonesia">ID</button>
+          <button type="button" class="lang-badge" data-lang="en" aria-label="English">EN</button>
+        </div>
+
+        <a href="panduan.html" class="nav-cta-pill" data-i18n="navCta">Rute & Kapal</a>
+
+        <button class="nav-mobile-toggle" id="navToggle" aria-label="Buka navigasi menu" aria-expanded="false">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Slide-out Navigation Drawer (Khusus Layar Mobile) -->
+  <aside class="nav-drawer" id="navDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-logo">
+        <img src="assets/img/logo-banggai-laut.jpg" alt="Logo Banggai Laut" class="drawer-brand-img">
+        <div>
+          <span class="logo-title">SI-PANDU</span>
+          <span class="logo-sub" data-i18n="logoSub">BANGGAI LAUT • THE SPIRIT OF BENGGAWI</span>
+        </div>
+      </div>
+      <button class="drawer-close-btn" id="drawerCloseBtn" aria-label="Tutup Menu">✕</button>
+    </div>
+
+    <nav class="drawer-nav" id="navLinks">
+      <a href="index.html" class="drawer-link" data-i18n="navHome">
+        <span class="link-idx">01</span> Beranda Utama
+      </a>
+      <a href="destinasi.html" class="drawer-link" data-i18n="navDestinasi">
+        <span class="link-idx">02</span> Katalog Destinasi
+      </a>
+      <a href="panduan.html" class="drawer-link active" data-i18n="navJadwalKapal">
+        <span class="link-idx">03</span> Rute Kapal & Panduan
+      </a>
+    </nav>
+
+    <div class="drawer-footer">
+      <p class="drawer-office">Banggai, Kab. Banggai Laut, Sulawesi Tengah</p>
+      <p class="drawer-contact">disparbud@banggailautkab.go.id</p>
+      <a href="admin/login.html" class="drawer-admin-link">Akses Administrator</a>
+    </div>
+  </aside>
+  <div class="nav-backdrop" id="navBackdrop"></div>
+
+  <!-- =====================================================
+       HERO BANNER HALAMAN RUTE & JADWAL KAPAL
+       ===================================================== -->
+  <section class="subpage-hero">
+    <div class="subpage-overlay"></div>
+    <div class="subpage-content reveal-item">
+      <span class="section-subtitle" data-i18n="panduanHeroSubtitle">Navigasi Logistik Kepulauan</span>
+      <h1 data-i18n="panduanHeroTitle">Panduan Transportasi &amp; Jadwal Kapal</h1>
+      <p data-i18n="panduanHeroDesc">Karena 94% wilayah Banggai Laut adalah perairan, kelancaran perjalanan Anda sangat
+        bergantung pada ketepatan rute dan jadwal kapal. Berikut panduan lengkap transportasi udara, laut, jadwal
+        pelayaran, estimasi tarif resmi, hingga sewa kapal lokal.</p>
+
+      <!-- Quick Jump Navigation Pills -->
+      <div class="subpage-jump-pills">
+        <a href="#ruteKedatangan" class="jump-pill" data-i18n="jumpArrival">Rute Kedatangan</a>
+        <a href="#petaRutePelayaran" class="jump-pill">Peta Rute Laut</a>
+        <a href="#jenisArmada" class="jump-pill" data-i18n="jumpFleet">Jenis Armada</a>
+        <a href="#jadwalKapal" class="jump-pill" data-i18n="jumpSchedule">Jadwal Kapal</a>
+        <a href="#tarifTiket" class="jump-pill" data-i18n="jumpTickets">Tarif &amp; Tiket</a>
+        <a href="#estimasiBiaya" class="jump-pill" data-i18n="jumpBudget">Estimasi Biaya Liburan</a>
+        <a href="#islandHopping" class="jump-pill" data-i18n="jumpLocal">Transportasi Lokal</a>
+        <a href="#tipsPelayaran" class="jump-pill" data-i18n="jumpTips">Tips Pelayaran</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       1. RUTE KEDATANGAN UTAMA (CARA MENUJU BANGGAI LAUT)
+       ===================================================== -->
+  <section class="panduan-section" id="ruteKedatangan">
+    <div class="panduan-container">
+      <div class="section-header-clean reveal-item text-center">
+        <span class="clean-tag">Akses &amp; Rute Perjalanan</span>
+        <h2 class="clean-heading">Cara Menuju Kabupaten Banggai Laut</h2>
+        <p class="clean-lead">Panduan rute kedatangan udara, darat, dan laut dari luar pulau Sulawesi maupun kota-kota
+          sekitar.</p>
+      </div>
+
+      <!-- Main Step-by-Step Flow: Dari Luar Sulawesi -->
+      <div class="flight-route-hero-card reveal-item">
+        <div class="route-hero-badge">RUTE UTAMA TERCEPAT (WISATAWAN LUAR SULAWESI)</div>
+        <h3 class="route-hero-title">Jakarta / Surabaya / Bali / Makassar ➔ Luwuk ➔ Banggai Laut</h3>
+        <p class="route-hero-lead">Rute paling direkomendasikan dan efisien untuk wisatawan dari luar pulau Sulawesi.
+        </p>
+
+        <div class="step-flow-grid">
+          <!-- Step 1 -->
+          <div class="step-flow-item">
+            <div class="step-badge-num">1</div>
+            <h4>Terbang ke Bandara Luwuk (LUW)</h4>
+            <p>Pesan tiket penerbangan menuju <strong>Bandara Syukuran Aminuddin Amir di Luwuk (LUW)</strong>.
+              Penerbangan dari Jakarta, Surabaya, atau Bali transit melalui Bandara Sultan Hasanuddin Makassar (UPG)
+              dengan maskapai Batik Air, Lion Air, atau Wings Air.</p>
+          </div>
+          <!-- Step 2 -->
+          <div class="step-flow-item">
+            <div class="step-badge-num">2</div>
+            <h4>Transfer ke Pelabuhan Rakyat Luwuk</h4>
+            <p>Dari Bandara Luwuk, lanjutkan perjalanan darat menuju <strong>Pelabuhan Rakyat Luwuk</strong> (untuk
+              kapal cepat) atau Pelabuhan Lalong/Feri Luwuk sekitar 25–35 menit menggunakan taksi bandara atau mobil
+              rental lokal.</p>
+          </div>
+          <!-- Step 3 -->
+          <div class="step-flow-item">
+            <div class="step-badge-num">3</div>
+            <h4>Penyeberangan Laut ke Banggai Laut</h4>
+            <p>Naik <strong>Kapal Cepat (Speedboat Express)</strong> dengan waktu tempuh 2–3 jam, atau <strong>Kapal
+                Feri Ro-Ro ASDP</strong> (sekitar 7–9 jam) langsung merapat di Pelabuhan Banggai (Ibu Kota Banggai
+              Laut).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alternatif Jalur dari Kota Lain -->
+      <div class="alt-routes-grid reveal-item">
+        <div class="alt-route-card">
+          <div class="alt-card-header">
+            <span class="alt-card-num">01</span>
+            <h4>Dari Palu (Ibu Kota Sulteng)</h4>
+          </div>
+          <p><strong>Jalur Udara:</strong> Terbang dari Bandara Mutiara SIS Al-Jufri Palu (PLW) menuju Bandara Luwuk
+            (LUW) sekitar 50 menit dengan Wings Air, kemudian menyeberang via kapal laut.</p>
+          <p><strong>Jalur Darat (Travel):</strong> Bus/travel rute Palu – Luwuk memakan waktu sekitar 12–14 jam
+            perjalanan Trans-Sulawesi melintasi Poso dan Ampana bagi backpacker.</p>
+        </div>
+
+        <div class="alt-route-card">
+          <div class="alt-card-header">
+            <span class="alt-card-num">02</span>
+            <h4>Dari Gorontalo &amp; Manado</h4>
+          </div>
+          <p><strong>Jalur Udara:</strong> Terbang transit via Makassar menuju Bandara Luwuk.</p>
+          <p><strong>Jalur Feri Laut:</strong> Naik Kapal Feri ASDP rute Gorontalo – Pagimana (menyeberang malam ~12
+            jam), lalu lanjut jalan darat Pagimana ke Luwuk (2 jam), dan menyeberang ke Banggai Laut.</p>
+        </div>
+
+        <div class="alt-route-card">
+          <div class="alt-card-header">
+            <span class="alt-card-num">03</span>
+            <h4>Dari Kendari / Sultra (Via PELNI)</h4>
+          </div>
+          <p><strong>Pelayaran Antar-Provinsi:</strong> Kapal penumpang PELNI (seperti KM Sangiang) melayani rute
+            berkala Kendari / Bau-Bau – Banggai – Bitung, menawarkan perjalanan laut langsung antar-provinsi.</p>
+          <p><strong>Rute Perintis:</strong> Kapal motor perintis nusantara juga melayani rute singgah antar-pelabuhan
+            pesisir Sulawesi Tenggara dan Maluku.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       1B. PETA INTERAKTIF JALUR PELAYARAN & PENYEBERANGAN (LEAFLET)
+       ===================================================== -->
+  <section class="panduan-section alt-bg" id="petaRutePelayaran">
+    <div class="panduan-container">
+      <div class="panduan-map-box reveal-item" id="petaRutePelayaranBox">
+        <div class="panduan-map-header">
+          <div>
+            <span class="clean-tag">Navigasi Jalur Laut</span>
+            <h3 class="panduan-map-title">Peta Rute Pelayaran &amp; Penyeberangan Antar-Pulau</h3>
+            <p class="panduan-map-subtitle">Visualisasi interaktif jalur penyeberangan kapal cepat Luwuk–Banggai, feri
+              ASDP, rute Salakan, dan akses Kepulauan Bokan.</p>
+          </div>
+          <div class="panduan-map-controls">
+            <button type="button" class="map-layer-pill active" id="btnLayerRoad"
+              onclick="switchHomeMapTile('road')">🗺️ Peta Standar</button>
+            <button type="button" class="map-layer-pill" id="btnLayerSat" onclick="switchHomeMapTile('sat')">🛰️ Citra
+              Satelit</button>
+          </div>
+        </div>
+        <div id="homeInteractiveMap" class="panduan-route-map-canvas"></div>
+        <div class="panduan-map-legend">
+          <span class="map-legend-item"><span class="legend-line solid-sky"></span> Kapal Cepat / Feri Utama (Luwuk ⇄
+            Banggai)</span>
+          <span class="map-legend-item"><span class="legend-line dashed-teal"></span> Rute Antar-Pulau (Banggai ⇄ Bokan
+            / Labobo)</span>
+          <span class="map-legend-item"><span class="legend-line dashed-amber"></span> Lintasan Bangkep (Salakan ⇄
+            Banggai)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       2. KATEGORI JENIS ARMADA PENYEBERANGAN
+       ===================================================== -->
+  <section class="panduan-section" id="jenisArmada">
+    <div class="panduan-container">
+      <div class="section-header-clean reveal-item text-center">
+        <span class="clean-tag">Pilihan Moda Laut</span>
+        <h2 class="clean-heading">Kategori Jenis Armada Penyeberangan</h2>
+        <p class="clean-lead">Sesuaikan pilihan jenis kapal dengan kebutuhan waktu tempuh, kenyamanan, serta barang
+          bawaan Anda.</p>
+      </div>
+
+      <div class="fleet-category-grid reveal-item">
+        <!-- Kapal Cepat -->
+        <div class="fleet-card featured">
+          <div class="fleet-badge">Paling Populer &amp; Tercepat</div>
+          <h3 class="fleet-title">Kapal Cepat (Speedboat / Express)</h3>
+          <p class="fleet-desc">Opsi terbaik dan tercepat bagi wisatawan umum yang ingin segera tiba di lokasi wisata
+            tanpa menghabiskan waktu di laut.</p>
+          <ul class="fleet-specs">
+            <li><strong>Waktu Tempuh:</strong> Sekitar 2 – 3 Jam (dari Luwuk)</li>
+            <li><strong>Karakteristik:</strong> Kabin ber-AC penuh, kursi reclining, televisi, toilet bersih</li>
+            <li><strong>Kapasitas Kendaraan:</strong> Khusus penumpang &amp; bagasi tas/koper (tidak membawa
+              motor/mobil)</li>
+            <li><strong>Jadwal:</strong> Keberangkatan pagi reguler pukul 09:00 WITA</li>
+            <li><strong>Rekomendasi:</strong> Traveler dengan waktu liburan akhir pekan &amp; mengejar waktu</li>
+          </ul>
+        </div>
+
+        <!-- Kapal Feri Ro-Ro -->
+        <div class="fleet-card">
+          <div class="fleet-badge neutral">Ekonomis &amp; Muat Kendaraan</div>
+          <h3 class="fleet-title">Kapal Feri (Ro-Ro ASDP)</h3>
+          <p class="fleet-desc">Pilihan tepat bagi yang membawa kendaraan pribadi (motor/mobil), barang logistik dalam
+            jumlah banyak, atau ingin opsi tiket lebih hemat.</p>
+          <ul class="fleet-specs">
+            <li><strong>Waktu Tempuh:</strong> Sekitar 7 – 9 Jam (Luwuk – Banggai)</li>
+            <li><strong>Karakteristik:</strong> Dek kendaraan luas, kantin kapal, opsi kasur istirahat/tatami</li>
+            <li><strong>Kapasitas Kendaraan:</strong> Sepeda motor, mobil keluarga, hingga truk kargo logistik</li>
+            <li><strong>Jadwal:</strong> Keberangkatan siang / malam sesuai kalender ASDP</li>
+            <li><strong>Rekomendasi:</strong> Road trip keluarga, penggiat touring, &amp; ekspedisi kargo</li>
+          </ul>
+        </div>
+
+        <!-- Kapal PELNI & Perintis -->
+        <div class="fleet-card">
+          <div class="fleet-badge accent">Rute Antar-Provinsi</div>
+          <h3 class="fleet-title">Kapal PELNI &amp; Kapal Perintis</h3>
+          <p class="fleet-desc">Armada kapal besar milik negara untuk perjalanan jarak jauh antar-pulau dan lintas
+            provinsi dengan stabilitas ombak yang sangat baik.</p>
+          <ul class="fleet-specs">
+            <li><strong>Waktu Tempuh:</strong> Menyesuaikan rute pelayaran regional</li>
+            <li><strong>Karakteristik:</strong> Kapal bobot besar, minim goyangan ombak, kamar kabin &amp; dek ekonomi
+            </li>
+            <li><strong>Rute Terhubung:</strong> Luwuk, Banggai, Bitung, Ternate, Kendari, Ambon</li>
+            <li><strong>Jadwal:</strong> Jadwal berkala mingguan / 2 minggu sekali</li>
+            <li><strong>Rekomendasi:</strong> Wisatawan petualang dan penjelajah kepulauan nusantara</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       3. TABEL JADWAL KEBERANGKATAN & KEDATANGAN
+       ===================================================== -->
+  <section class="panduan-section alt-bg" id="jadwalKapal">
+    <div class="panduan-container">
+      <div class="section-header-clean reveal-item text-center">
+        <span class="clean-tag">Informasi Terpadu</span>
+        <h2 class="clean-heading">Tabel Jadwal Keberangkatan &amp; Kedatangan Kapal</h2>
+        <p class="clean-lead">Daftar lengkap jadwal armada laut penyeberangan menuju dan dari Kabupaten Banggai Laut.
+        </p>
+      </div>
+
+      <!-- Controls: Tabs + Search Input -->
+      <div class="schedule-controls-box reveal-item">
+        <div class="schedule-tabs" id="scheduleTabs" role="tablist">
+          <button type="button" class="sched-tab active" data-filter="all" data-i18n="tabAllRoutes">Semua Rute</button>
+          <button type="button" class="sched-tab" data-filter="luwuk" data-i18n="tabLuwuk">Dari / Ke Luwuk</button>
+          <button type="button" class="sched-tab" data-filter="salakan" data-i18n="tabSalakan">Dari / Ke Salakan
+            (Bangkep)</button>
+          <button type="button" class="sched-tab" data-filter="balut" data-i18n="tabBalut">Antar-Pulau Balut
+            (Bokan)</button>
+          <button type="button" class="sched-tab" data-filter="pelni" data-i18n="tabPelni">Kapal PELNI</button>
+        </div>
+
+        <div class="schedule-search-wrap">
+          <input type="text" id="schedSearchInput" placeholder="Cari nama kapal, pelabuhan, hari..."
+            data-i18n-ph="schedSearchPlaceholder" autocomplete="off">
+        </div>
+      </div>
+
+      <!-- Responsive Schedule Table -->
+      <div class="schedule-table-wrap reveal-item">
+        <table class="schedule-table" id="scheduleTable">
+          <thead>
+            <tr>
+              <th data-i18n="tableShipName">Nama Armada &amp; Jenis</th>
+              <th data-i18n="tableRoute">Rute Perjalanan</th>
+              <th data-i18n="tableDay">Hari Berangkat</th>
+              <th data-i18n="tableDeparture">Jam Berangkat</th>
+              <th data-i18n="tableArrival">Estimasi Tiba</th>
+              <th data-i18n="tableFare">Tarif Tiket</th>
+              <th data-i18n="tableStatus">Status Operasional</th>
+              <th data-i18n="tableAction">Pemesanan</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleTableBody">
+            <!-- Di-render dinamis oleh main.js dari armadaKapalData -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="schedule-disclaimer reveal-item">
+        <span>Catatan Operasional: Jadwal pelayaran dapat sewaktu-waktu menyesuaikan kondisi cuaca dan maklumat
+          syahbandar pelabuhan. Disarankan selalu melakukan konfirmasi via loket atau kontak agen sebelum hari
+          keberangkatan.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       4. INFORMASI TARIF & PEMBELIAN TIKET
+       ===================================================== -->
+  <section class="panduan-section" id="tarifTiket">
+    <div class="panduan-container">
+      <div class="section-header-clean reveal-item text-center">
+        <span class="clean-tag">Transparansi Biaya</span>
+        <h2 class="clean-heading">Informasi Tarif &amp; Pembelian Tiket</h2>
+        <p class="clean-lead">Rincian estimasi harga tiket resmi dan tata cara pembelian tiket kapal penyeberangan.</p>
+      </div>
+
+      <div class="ticket-info-grid reveal-item">
+        <!-- Rincian Tarif -->
+        <div class="ticket-pricing-card">
+          <h3 class="card-box-title">Estimasi Tarif Penyeberangan Utama</h3>
+          <div class="price-rows-list">
+            <div class="price-row-item">
+              <div class="price-row-info">
+                <strong>Kapal Cepat Express (Luwuk ➔ Banggai)</strong>
+                <span>Kelas Eksekutif (AC &amp; Reclining Seat)</span>
+              </div>
+              <div class="price-row-cost">Rp 180.000 <span>/ org</span></div>
+            </div>
+
+            <div class="price-row-item">
+              <div class="price-row-info">
+                <strong>Kapal Cepat Express (Kelas VIP)</strong>
+                <span>Kabin VIP Atas &amp; Privasi Lebih Luas</span>
+              </div>
+              <div class="price-row-cost">Rp 220.000 <span>/ org</span></div>
+            </div>
+
+            <div class="price-row-item">
+              <div class="price-row-info">
+                <strong>Kapal Cepat Express (Anak-anak)</strong>
+                <span>Usia 2 – 10 Tahun</span>
+              </div>
+              <div class="price-row-cost">Rp 110.000 <span>/ anak</span></div>
+            </div>
+
+            <div class="price-row-item">
+              <div class="price-row-info">
+                <strong>Feri ASDP Ro-Ro (Tiket Penumpang)</strong>
+                <span>Dek Ekonomi Penumpang Luwuk – Banggai</span>
+              </div>
+              <div class="price-row-cost">Rp 85.000 <span>/ org</span></div>
+            </div>
+
+            <div class="price-row-item">
+              <div class="price-row-info">
+                <strong>Feri ASDP (Bawa Sepeda Motor)</strong>
+                <span>Termasuk 1 Pengendara Motor</span>
+              </div>
+              <div class="price-row-cost">Rp 140.000 <span>/ motor</span></div>
+            </div>
+
+            <div class="price-row-item">
+              <div class="price-row-info">
+                <strong>Feri ASDP (Bawa Mobil Pribadi)</strong>
+                <span>Golongan IV (Sedan / MPV / SUV)</span>
+              </div>
+              <div class="price-row-cost">Rp 850.000 <span>/ mobil</span></div>
+            </div>
+
+            <div class="price-row-item">
+              <div class="price-row-info">
+                <strong>Kapal Kayu Reguler Balut ➔ Bokan</strong>
+                <span>Rute Pelabuhan Banggai – Mbuang-Mbuang</span>
+              </div>
+              <div class="price-row-cost">Rp 60.000 – 75.000</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lokasi & Tata Cara Pembelian Tiket -->
+        <div class="ticket-booking-card">
+          <h3 class="card-box-title">Lokasi &amp; Metode Pembelian Tiket</h3>
+
+          <div class="booking-methods-list">
+            <div class="booking-method-box">
+              <h4>1. Loket Resmi Pelabuhan (Pembelian Langsung)</h4>
+              <p>Pembelian langsung dapat dilakukan pada hari keberangkatan mulai pukul 07:00 WITA di <strong>Loket
+                  Pelabuhan Rakyat Luwuk</strong> atau <strong>Loket Pelabuhan Banggai</strong>. Pembayaran menggunakan
+                uang tunai (cash).</p>
+            </div>
+
+            <div class="booking-method-box">
+              <h4>2. Reservasi Dini via Agen Resmi (WhatsApp)</h4>
+              <p>Untuk menghindari kehabisan kursi saat akhir pekan, musim liburan, atau upacara adat Malabot Tumbe,
+                Anda dapat melakukan pemesanan tiket kapal cepat lebih awal melalui kontak agen resmi.</p>
+
+              <div class="agent-contacts-group">
+                <a href="https://wa.me/6282292928800?text=Halo%20Admin%20Tiket%20Kapal%20Banggai%20Laut%2C%20saya%20ingin%20cek%20dan%20pesan%20tiket%20kapal%20Luwuk-Banggai."
+                  target="_blank" rel="noopener noreferrer" class="btn-wa-booking">
+                  Hubungi Agen Tiket Kapal Cepat via WhatsApp ➔
+                </a>
+                <a href="https://wa.me/6285241002233?text=Halo%20Pusat%20Informasi%20Disparbud%20Banggai%20Laut%2C%20mohon%20informasi%20jadwal%20penyeberangan%20terkini."
+                  target="_blank" rel="noopener noreferrer" class="btn-wa-info">
+                  Kontak Informasi Disparbud Balut via WhatsApp ➔
+                </a>
+              </div>
+            </div>
+
+            <div class="booking-method-box">
+              <h4>3. Tiket Kapal Feri ASDP</h4>
+              <p>Pembelian tiket feri ASDP dilakukan di loket Pelabuhan Feri ASDP Luwuk atau melalui sistem resmi ASDP
+                Ferizy pada lintasan penyeberangan regional yang telah terintegrasi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       4B. ESTIMASI BIAYA LIBURAN & KALKULATOR ANGGARAN
+       ===================================================== -->
+  <section class="panduan-section alt-bg" id="estimasiBiaya">
+    <div class="panduan-container">
+      <div class="section-header-clean reveal-item text-center">
+        <span class="clean-tag">Panduan Perencanaan Perjalanan</span>
+        <h2 class="clean-heading">Estimasi Anggaran Wisatawan di Banggai Laut</h2>
+        <p class="clean-lead">Transparansi perkiraan anggaran liburan berdasarkan tarif riil angkutan laut resmi,
+          akomodasi warga, dan sewa perahu nelayan setempat untuk perjalanan mandiri maupun rombongan.</p>
+      </div>
+
+      <!-- 3 Opsi Paket & Gaya Liburan Grid -->
+      <div class="budget-modes-grid reveal-item">
+        <!-- Card 1: Eksplorasi Mandiri (Backpacker) -->
+        <div class="budget-card">
+          <div class="budget-card-badge">Paling Hemat • Mandiri</div>
+          <h3 class="budget-card-title">Eksplorasi Mandiri (Backpacker)</h3>
+          <p class="budget-card-subtitle">Pilihan fleksibel bagi wisatawan mandiri atau solo traveler yang ingin
+            menjelajahi pulau dengan transportasi reguler dan penginapan warga.</p>
+
+          <div class="budget-price-highlight">
+            <span class="budget-currency">Rp</span>
+            <span class="budget-amount">700rb – 1,2</span>
+            <span class="budget-unit">Juta / orang (3D2N di Balut)</span>
+          </div>
+
+          <div class="budget-details-list">
+            <div class="budget-detail-item">
+              <span class="b-label">Kapal Cepat Express PP</span>
+              <span class="b-val">Rp 360.000 (atau ASDP Rp 95rb)</span>
+            </div>
+            <div class="budget-detail-item">
+              <span class="b-label">Homestay / Penginapan Warga</span>
+              <span class="b-val">Rp 150rb – 250rb / malam</span>
+            </div>
+            <div class="budget-detail-item">
+              <span class="b-label">Sewa Motor Matic Harian</span>
+              <span class="b-val">Rp 75rb – 100rb / 24 jam</span>
+            </div>
+            <div class="budget-detail-item">
+              <span class="b-label">Perahu Ketinting Lokal</span>
+              <span class="b-val">Rp 350rb – 500rb / hari</span>
+            </div>
+            <div class="budget-detail-item">
+              <span class="b-label">Konsumsi Makan Khas Pesisir</span>
+              <span class="b-val">Rp 25rb – 45rb / porsi</span>
+            </div>
+            <div class="budget-detail-item">
+              <span class="b-label">Tiket Wisata &amp; Donasi</span>
+              <span class="b-val">Rp 5rb – 25rb / lokasi</span>
+            </div>
+          </div>
+
+          <div class="budget-card-footer">
+            <span class="budget-note">Dihitung dari titik awal Luwuk/Banggai, fleksibel mengikuti jam keberangkatan
+              kapal reguler.</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Rombongan & Keluarga (Patungan Lokal) -->
+        <div class="budget-card featured-budget">
+          <div class="budget-card-badge featured-badge">Paling Populer • Efisien</div>
+          <h3 class="budget-card-title">Rombongan &amp; Keluarga (Patungan)</h3>
+          <p class="budget-card-subtitle">Paling ekonomis jika bepergian bersama (3–6 orang), di mana sewa perahu wisata
+            dan transportasi darat dibagi bersama.</p>
+
+          <div class="budget-price-highlight">
+            <span class="budget-currency">Rp</span>
+            <span class="budget-amount">1,3 – 1,9</span>
+            <span class="budget-unit">Juta / orang (3D2N di Balut)</span>
+          </div>
+
+          <div class="budget-details-list">
+            <div class="budget-detail-item">
+              <span class="b-label">Kapal Cepat PP Luwuk - Balut</span>
+              <span class="b-val">Rp 360.000 / orang</span>
+            </div>
+            <div class="budget-detail-item">
+              <span class="b-label">Penginapan AC (Sharing 2 org)</span>
+              <span class="b-val">Rp 125rb – 175rb / org / mlm</span>
+            </div>
+            <div class="budget-detail-item">
+              <span class="b-label">Patungan Sewa Perahu Wisata</span>
+              <span class="b-val">Rp 150rb – 250rb / org / hari</span>
+            </div>
+            <div class="budget-detail-item">
+              <span class="b-label">Konsumsi Kuliner Segar</span>
+              <span class="b-val">Rp 35rb – 55rb / kali makan</span>
+            </div>
+            <div class="budget-detail-item">
+              <span class="b-label">Pemandu Wisata Warga</span>
+              <span class="b-val">Rp 200rb – 300rb / grup (patungan)</span>
+            </div>
+            <div class="budget-detail-item">
+              <span class="b-label">Sewa Alat Snorkeling Lokal</span>
+              <span class="b-val">Rp 35rb – 50rb / set</span>
+            </div>
+          </div>
+
+          <div class="budget-card-footer">
+            <span class="budget-note">Biaya sewa kapal (Rp 600rb–800rb/hari) dibagi rata antar peserta sehingga jauh
+              lebih hemat.</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Eksplorasi Kepulauan Bokan (Pulau Terluar) -->
+        <div class="budget-card">
+          <div class="budget-card-badge premium-badge">Jelajah Lengkap • Pulau Terluar</div>
+          <h3 class="budget-card-title">Jelajah Kepulauan Bokan (4D3N)</h3>
+          <p class="budget-card-subtitle">Eksplorasi menyeluruh hingga Danau Ubur-Ubur Mbuang-Mbuang, Gua Terang, dan
+            gugusan pulau karang terluar.</p>
+
+          <div class="budget-price-highlight">
+            <span class="budget-currency">Rp</span>
+            <span class="budget-amount">1,9 – 2,7</span>
+            <span class="budget-unit">Juta / orang (4D3N di Balut)</span>
+          </div>
+
+          <div class="budget-details-list">
+            <div class="budget-detail-item">
+              <span class="b-label">Kapal Cepat / Feri Luwuk - Balut</span>
+              <span class="b-val">Termasuk PP (Rp 190rb – 360rb)</span>
+            </div>
+            <div class="budget-detail-item">
+              <span class="b-label">Perahu / Speedboat ke Bokan</span>
+              <span class="b-val">Rp 1,5 – 2,2 Juta / perahu (patungan)</span>
+            </div>
+            <div class="budget-detail-item">
+              <span class="b-label">Homestay Apung Mbuang-Mbuang</span>
+              <span class="b-val">Rp 200rb – 350rb / malam</span>
+            </div>
+            <div class="budget-detail-item">
+              <span class="b-label">Donasi Konservasi Ubur-Ubur</span>
+              <span class="b-val">Rp 20.000 – Rp 50.000 / orang</span>
+            </div>
+            <div class="budget-detail-item">
+              <span class="b-label">Logistik &amp; Makanan Pesisir</span>
+              <span class="b-val">Rp 45rb – 70rb / kali makan</span>
+            </div>
+            <div class="budget-detail-item">
+              <span class="b-label">Pelampung &amp; Masker Snorkel</span>
+              <span class="b-val">Rp 35rb – 50rb / hari</span>
+            </div>
+          </div>
+
+          <div class="budget-card-footer">
+            <span class="budget-note">Disarankan menyeberang pagi hari untuk kondisi ombak yang tenang dan cuaca
+              bersahabat.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Budget Calculator Card -->
+      <div class="trip-cost-calculator-card reveal-item" id="kalkulatorBiaya">
+        <div class="calc-card-header">
+          <div class="calc-header-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="4" y="2" width="16" height="20" rx="2" />
+              <line x1="8" y1="6" x2="16" y2="6" />
+              <line x1="16" y1="14" x2="16" y2="18" />
+              <path d="M16 10h.01" />
+              <path d="M12 10h.01" />
+              <path d="M8 10h.01" />
+              <path d="M12 14h.01" />
+              <path d="M8 14h.01" />
+              <path d="M12 18h.01" />
+              <path d="M8 18h.01" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="calc-title">Simulasi Estimasi Anggaran Wisatawan Mandiri</h3>
+            <p class="calc-sub">Hitung perkiraan biaya perjalanan sesuai jumlah rombongan, durasi kunjungan, dan opsi
+              transportasi penyeberangan.</p>
+          </div>
+        </div>
+
+        <div class="calc-body-grid">
+          <!-- Form Inputs Side -->
+          <div class="calc-form-side">
+            <div class="calc-form-group">
+              <label class="calc-label" for="calcTripStyle">Pilihan Gaya Perjalanan</label>
+              <select id="calcTripStyle" class="calc-select" onchange="hitungEstimasiBiaya()">
+                <option value="mandiri">Perjalanan Mandiri / Solo Backpacker (Hemat &amp; Fleksibel)</option>
+                <option value="rombongan" selected>Rombongan / Patungan Kelompok (Sharing Boat &amp; Homestay)</option>
+                <option value="bokan">Eksplorasi Lengkap Kepulauan Bokan (Pulau Terluar)</option>
+              </select>
+            </div>
+
+            <div class="calc-form-row">
+              <div class="calc-form-group">
+                <label class="calc-label" for="calcPax">Jumlah Peserta</label>
+                <div class="calc-stepper-wrap">
+                  <button type="button" class="calc-step-btn" onclick="adjustCalcPax(-1)"
+                    aria-label="Kurangi peserta">-</button>
+                  <input type="number" id="calcPax" class="calc-input-num" value="2" min="1" max="25"
+                    onchange="hitungEstimasiBiaya()">
+                  <button type="button" class="calc-step-btn" onclick="adjustCalcPax(1)"
+                    aria-label="Tambah peserta">+</button>
+                </div>
+              </div>
+
+              <div class="calc-form-group">
+                <label class="calc-label" for="calcDuration">Durasi Liburan</label>
+                <select id="calcDuration" class="calc-select" onchange="hitungEstimasiBiaya()">
+                  <option value="1d">1 Hari Penuh (1-Day Trip)</option>
+                  <option value="2d1n">2 Hari 1 Malam (2D1N)</option>
+                  <option value="3d2n" selected>3 Hari 2 Malam (3D2N - Populer)</option>
+                  <option value="4d3n">4 Hari 3 Malam (4D3N)</option>
+                  <option value="5d4n">5 Hari 4 Malam (5D4N)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="calc-form-group">
+              <label class="calc-label" for="calcFlightOption">Tiket Pesawat Menuju Luwuk</label>
+              <select id="calcFlightOption" class="calc-select" onchange="hitungEstimasiBiaya()">
+                <option value="none">Sudah Tiba di Luwuk / Tanpa Tiket Pesawat (Meeting Point Luwuk)</option>
+                <option value="makassar">Termasuk Tiket Pesawat PP Makassar (UPG) ⇄ Luwuk (LUW) (~Rp 1,8 Juta / org)
+                </option>
+                <option value="jakarta">Termasuk Tiket Pesawat PP Jakarta / Surabaya ⇄ Luwuk (LUW) (~Rp 3,8 Juta / org)
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Result Display Side -->
+          <div class="calc-result-side">
+            <div class="calc-result-box">
+              <div class="calc-result-header">
+                <span class="calc-res-tag" id="calcResultTag">Estimasi Rombongan Patungan</span>
+                <span class="calc-res-status">Simulasi Informatif</span>
+              </div>
+
+              <div class="calc-total-block">
+                <span class="calc-total-label">Estimasi Biaya per Orang</span>
+                <div class="calc-total-val" id="calcPerPersonVal">Rp 1.450.000</div>
+              </div>
+
+              <div class="calc-subtotal-row">
+                <span>Total untuk <strong id="calcSummaryPax">2</strong> Peserta (<span
+                    id="calcSummaryDur">3D2N</span>):</span>
+                <strong class="calc-subtotal-val" id="calcTotalGroupVal">Rp 2.900.000</strong>
+              </div>
+
+              <div class="calc-breakdown-box">
+                <div class="calc-breakdown-title">Komponen Perkiraan Anggaran:</div>
+                <ul class="calc-breakdown-list" id="calcBreakdownList">
+                  <!-- Di-render dinamis oleh main.js -->
+                </ul>
+              </div>
+
+              <div class="calc-action-row" style="display: flex; gap: 10px; flex-direction: column;">
+                <button type="button" class="btn-calc-wa" id="btnCopyBudget" onclick="copyBudgetSummary()"
+                  style="cursor: pointer; border: none;">
+                  📋 Salin Ringkasan Anggaran ke Catatan
+                </button>
+                <a href="#jadwalKapal" class="btn-calc-link"
+                  style="display: block; text-align: center; color: #38bdf8; text-decoration: none; font-size: 0.82rem; font-weight: 600; padding: 6px 0;">
+                  Lihat Jadwal Kapal &amp; Rute Resmi ➔
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Official Disparbud Informational Disclaimer -->
+        <div class="calc-source-bar">
+          <span><strong>Keterangan Resmi Disparbud Banggai Laut:</strong> Informasi estimasi biaya ini disusun sebagai
+            panduan independen perencanaan anggaran wisatawan berdasarkan standar tarif riil transportasi umum (kapal
+            feri/speedboat), penginapan warga, dan jasa perahu nelayan setempat. Si-PANDU adalah portal layanan
+            informasi publik dan <strong>tidak menjual paket wisata komersial</strong>. Seluruh transaksi dilakukan
+            langsung oleh wisatawan kepada operator kapal, pemilik homestay, dan warga setempat.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       5. TRANSPORTASI LOKAL & ANTAR-PULAU (ISLAND HOPPING)
+       ===================================================== -->
+  <section class="panduan-section" id="islandHopping">
+    <div class="panduan-container">
+      <div class="section-header-clean reveal-item text-center">
+        <span class="clean-tag">Eksplorasi Bahari &amp; Darat</span>
+        <h2 class="clean-heading">Transportasi Lokal &amp; Antar-Pulau (Island Hopping)</h2>
+        <p class="clean-lead">Informasi sewa perahu tradisional, speedboat tur keliling pulau karang, serta rental motor
+          dan mobil di Pulau Banggai.</p>
+      </div>
+
+      <div class="island-hopping-grid reveal-item">
+        <!-- Sewa Perahu Katinting -->
+        <div class="hopping-card">
+          <div class="hopping-card-type">Wisata Bahari</div>
+          <h3 class="hopping-card-title">Perahu Kayu / Katinting (Bodi Tradisional)</h3>
+          <p class="hopping-card-desc">Pilihan khas nelayan lokal untuk menyeberang jarak dekat ke pulau-pulau pantai
+            pasir putih dan spot snorkeling dangkal.</p>
+          <div class="hopping-price-box">
+            <span class="price-val">Rp 350.000 – Rp 500.000</span>
+            <span class="price-unit">/ hari (Kapasitas 4 – 8 Orang)</span>
+          </div>
+          <ul class="hopping-features">
+            <li>Cocok untuk: Pulau Bandang, Lambangan Pauno, pesisir Bontolan</li>
+            <li>Termasuk motoris lokal berpengalaman</li>
+            <li>Titik kumpul: Dermaga Monsongan / Pelabuhan Banggai</li>
+          </ul>
+        </div>
+
+        <!-- Speedboat Charter Wisata -->
+        <div class="hopping-card featured">
+          <div class="hopping-card-type">Ekspedisi Jarak Jauh</div>
+          <h3 class="hopping-card-title">Speedboat Wisata Charter (Mesin Ganda)</h3>
+          <p class="hopping-card-desc">Pilihan terbaik untuk rombongan yang ingin menjelajahi Danau Ubur-Ubur
+            Mbuang-Mbuang dan laguna karst terjauh dalam 1 hari penuh.</p>
+          <div class="hopping-price-box">
+            <span class="price-val">Rp 1.500.000 – Rp 2.500.000</span>
+            <span class="price-unit">/ hari (Kapasitas 10 – 15 Orang)</span>
+          </div>
+          <ul class="hopping-features">
+            <li>Cocok untuk: Danau Ubur-Ubur Bokan, Pulau Labobo, Tebing Karst</li>
+            <li>Waktu tempuh 2x lebih cepat dan aman untuk perairan luar</li>
+            <li>Termasuk pelampung keselamatan (life jacket) lengkap</li>
+          </ul>
+        </div>
+
+        <!-- Rental Motor di Pulau Banggai -->
+        <div class="hopping-card">
+          <div class="hopping-card-type">Transportasi Darat</div>
+          <h3 class="hopping-card-title">Rental Sepeda Motor Matic</h3>
+          <p class="hopping-card-desc">Moda paling fleksibel dan efisien untuk menyusuri pusat kota Banggai, cagar
+            sejarah Keraton, kuliner malam, dan tanjung sunset.</p>
+          <div class="hopping-price-box">
+            <span class="price-val">Rp 75.000 – Rp 100.000</span>
+            <span class="price-unit">/ 24 Jam</span>
+          </div>
+          <ul class="hopping-features">
+            <li>Pilihan unit: Honda Beat, Scoopy, Vario (kondisi terawat)</li>
+            <li>Termasuk 2 helm standar SNI</li>
+            <li>Bisa diantar langsung ke penginapan atau pelabuhan</li>
+          </ul>
+        </div>
+
+        <!-- Rental Mobil + Driver -->
+        <div class="hopping-card">
+          <div class="hopping-card-type">Kenyamanan Rombongan</div>
+          <h3 class="hopping-card-title">Rental Mobil (Avanza / Innova) + Supir</h3>
+          <p class="hopping-card-desc">Solusi praktis dan sejuk untuk rombongan keluarga, pejabat dinas, atau wisatawan
+            yang membawa banyak perlengkapan koper dan drone.</p>
+          <div class="hopping-price-box">
+            <span class="price-val">Rp 500.000 – Rp 700.000</span>
+            <span class="price-unit">/ hari (Termasuk Supir)</span>
+          </div>
+          <ul class="hopping-features">
+            <li>Kapasitas: 6 – 7 Penumpang ber-AC</li>
+            <li>Supir lokal yang paham rute dan titik sejarah cagar budaya</li>
+            <li>Bebas repot navigasi jalan pulau</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       6. PUSAT INFORMASI & TIPS PERJALANAN LAUT
+       ===================================================== -->
+  <section class="panduan-section alt-bg" id="tipsPelayaran">
+    <div class="panduan-container">
+      <div class="section-header-clean reveal-item text-center">
+        <span class="clean-tag">Keamanan &amp; Logistik</span>
+        <h2 class="clean-heading">Pusat Informasi &amp; Tips Perjalanan Laut</h2>
+        <p class="clean-lead">Panduan penting terkait musim ombak, jam kedatangan, dan titik lokasi pelabuhan demi
+          kenyamanan pelayaran Anda.</p>
+      </div>
+
+      <div class="safety-tips-grid reveal-item">
+        <!-- Peringatan Musim Ombak -->
+        <div class="safety-tip-card">
+          <div class="tip-card-header">
+            <span class="tip-icon-badge">Musim &amp; Cuaca</span>
+            <h4>Peringatan Musim Ombak &amp; Kalender Laut</h4>
+          </div>
+          <div class="tip-body">
+            <p><strong>Waktu Laut Tenang Terbaik (Recommended):</strong> Bulan <strong>Maret s/d Mei</strong> serta
+              <strong>September s/d November</strong> adalah periode laut paling tenang dengan kejernihan air maksimal,
+              ideal untuk snorkeling dan diving.</p>
+            <p><strong>Musim Angin &amp; Ombak (Harap Pantau Cuaca):</strong> Bulan <strong>Juli s/d Agustus</strong>
+              (Angin Muson Timur) dan <strong>Desember s/d Januari</strong> (Angin Barat) perairan luar kadang
+              bergelombang. Pada musim ini, jadwal kapal cepat bisa mengalami penyesuaian atau dialihkan ke Kapal Feri
+              Ro-Ro yang berbadan besar.</p>
+          </div>
+        </div>
+
+        <!-- Himbauan Boarding & Waktu Tiba -->
+        <div class="safety-tip-card">
+          <div class="tip-card-header">
+            <span class="tip-icon-badge">Boarding &amp; Waktu</span>
+            <h4>Himbauan Waktu Tiba di Pelabuhan</h4>
+          </div>
+          <div class="tip-body">
+            <ul class="clean-bullet-list">
+              <li><strong>Tiba 60 Menit Sebelum Keberangkatan:</strong> Wajib berada di pelabuhan minimal 1 jam sebelum
+                kapal berlayar untuk antre tiket, verifikasi identitas, dan penataan bagasi.</li>
+              <li><strong>Ketersediaan Uang Tunai (Cash):</strong> Bawalah uang tunai secukupnya dari Luwuk atau kota
+                asal. Mesin ATM hanya tersedia di pusat Pulau Banggai dan belum menjangkau pulau-pulau kecil seperti
+                Mbuang-Mbuang.</li>
+              <li><strong>Obat Anti Mabuk Laut:</strong> Siapkan obat mabuk perjalanan bagi yang belum terbiasa menempuh
+                perjalanan laut 2–3 jam.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Integrasi Peta Lokasi Pelabuhan Resmi Google Maps -->
+      <div class="port-map-integration-card reveal-item">
+        <div class="port-map-info">
+          <span class="port-badge">Titik Resmi Peta</span>
+          <h3>Peta Lokasi Pelabuhan Banggai Laut &amp; Luwuk</h3>
+          <p>Pelabuhan Banggai adalah pintu gerbang maritim utama di Pulau Banggai tempat bersandarnya kapal cepat dari
+            Luwuk, feri ASDP, dan kapal penyeberangan antar-pulau.</p>
+
+          <div class="port-meta-list">
+            <div class="port-meta-item">
+              <strong>Pelabuhan Banggai (Ibu Kota Balut):</strong>
+              <span>Kelurahan Lompio, Kec. Banggai, Kabupaten Banggai Laut</span>
+            </div>
+            <div class="port-meta-item">
+              <strong>Pelabuhan Rakyat Luwuk (Titik Keberangkatan Luwuk):</strong>
+              <span>Kawasan Teluk Lalong, Kota Luwuk, Kabupaten Banggai</span>
+            </div>
+          </div>
+
+          <div class="port-btn-group">
+            <a href="https://maps.app.goo.gl/MSv8Dqtnqu29brcw8" target="_blank" rel="noopener noreferrer"
+              class="btn-port-map">
+              Buka Titik Pelabuhan Banggai di Google Maps ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="port-map-embed">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d255171.2139174779!2d123.442028!3d-1.84854!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2d833c9ed3593f8f%3A0x97c1d347a681c801!2sKab.%20Banggai%20Laut%2C%20Sulawesi%20Tengah!5e0!3m2!1sid!2sid!4v1710000000000!5m2!1sid!2sid"
+            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" title="Peta Lokasi Resmi Pelabuhan Banggai Laut">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="main-footer-section">
+    <div class="footer-container">
+      <div class="footer-col">
+        <div class="footer-brand-header">
+          <img src="assets/img/logo-banggai-laut.jpg" alt="Logo Banggai Laut" class="footer-brand-logo-img">
+          <div>
+            <h3 class="footer-brand-title">SI-PANDU BANGGAI LAUT</h3>
+            <span class="footer-spirit-tagline">the spirit of benggawi</span>
+          </div>
+        </div>
+        <p data-i18n="footerAbout">Sistem Pariwisata dan Navigasi Terpadu resmi milik Dinas Pariwisata dan Kebudayaan
+          Kabupaten Banggai Laut, Provinsi Sulawesi Tengah.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footerNavTitle">Jelajahi</h4>
+        <ul>
+          <li><a href="index.html" data-i18n="navHome">Beranda Utama</a></li>
+          <li><a href="index.html#mengenal" data-i18n="navProfile">Peta Kepulauan &amp; Profil</a></li>
+          <li><a href="destinasi.html" data-i18n="navDestinasi">Katalog Destinasi Wisata</a></li>
+          <li><a href="panduan.html" data-i18n="navPanduan">Jadwal Kapal &amp; Rute Perjalanan</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footerOfficeTitle">Pusat Informasi Wisatawan</h4>
+        <p>📍 Banggai Laut, Sulawesi Tengah</p>
+        <p>📧 disparbud@banggailautkab.go.id</p>
+        <p data-i18n="footerOfficeInfo">⛴️ Pusat Informasi Navigasi &amp; Wisata Kepulauan</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p id="secretAdminTrigger" style="cursor: default; user-select: none;" data-i18n="footerRights">&copy; 2026 Dinas
+        Pariwisata dan Kebudayaan Kabupaten Banggai Laut. All Rights Reserved.</p>
+      <span class="footer-pill-badge">Pesona Indonesia</span>
+    </div>
+  </footer>
+
+  <!-- Floating AI Trigger Button -->
+  <button class="ai-floating-trigger" id="aiTriggerBtn" aria-label="Buka AI Asisten Rute & Itinerary"
+    title="Tanya AI Rekomendasi Rute & Jadwal Kapal">
+    <span class="ai-spark-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon
+          points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+        </polygon>
+      </svg>
+    </span>
+    <span class="ai-trigger-text">Rekomendasi Rute AI</span>
+    <span class="ai-pulse-ring"></span>
+  </button>
+
+  <!-- AI Modal Backdrop & Dialog -->
+  <div class="ai-modal-backdrop" id="aiModalBackdrop" aria-hidden="true">
+    <div class="ai-modal-dialog" role="dialog" aria-labelledby="aiModalTitle">
+      <div class="ai-modal-header">
+        <div class="ai-header-info">
+          <div class="ai-avatar-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="3 11 22 2 13 21 11 13 3 11" />
+            </svg>
+          </div>
+          <div>
+            <h3 id="aiModalTitle">Si-PANDU AI Route Assistant</h3>
+            <p>Asisten Pintar Rekomendasi Rute Kapal &amp; Itinerary Wisata Banggai Laut</p>
+          </div>
+        </div>
+
+        <button type="button" class="ai-modal-close" id="aiModalClose" aria-label="Tutup Asisten AI">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="ai-mode-tabs">
+        <button type="button" class="ai-tab-btn active" data-tab="generator" id="tabBtnGenerator">
+          Susun Rute Cepat
+        </button>
+        <button type="button" class="ai-tab-btn" data-tab="chat" id="tabBtnChat">
+          Tanya AI Bebas
+        </button>
+      </div>
+
+      <div class="ai-tab-content active" id="tabGenerator">
+        <form class="ai-planner-form" id="aiPlannerForm">
+          <div class="ai-form-grid">
+            <div class="ai-field-group">
+              <label for="aiStartPoint">Titik Keberangkatan</label>
+              <select id="aiStartPoint">
+                <option value="luwuk">Pelabuhan Luwuk (Wisatawan Luar Daerah)</option>
+                <option value="banggai" selected>Pelabuhan Banggai (Pusat Kota Balut)</option>
+                <option value="bandara">Bandara Luwuk (Via Penerbangan)</option>
+              </select>
+            </div>
+            <div class="ai-field-group">
+              <label for="aiDuration">Durasi Perjalanan</label>
+              <select id="aiDuration">
+                <option value="1">1 Hari (Day Trip Cepat)</option>
+                <option value="2" selected>2 Hari 1 Malam (Akhir Pekan)</option>
+                <option value="3">3 Hari 2 Malam (Island Hopping Lengkap)</option>
+                <option value="4">4+ Hari (Eksplorasi Menyeluruh &amp; Adat)</option>
+              </select>
+            </div>
+            <div class="ai-field-group">
+              <label for="aiInterest">Gaya &amp; Minat Wisata</label>
+              <select id="aiInterest">
+                <option value="bahari" selected>Wisata Bahari &amp; Snorkeling (Mbuang-Mbuang, Ubur-Ubur)</option>
+                <option value="sejarah">Sejarah &amp; Budaya Kerajaan Banggai</option>
+                <option value="sunset">Sunset, Pantai &amp; Santai Keluarga</option>
+                <option value="kuliner">Kuliner Tradisional &amp; Akomodasi</option>
+              </select>
+            </div>
+            <div class="ai-field-group">
+              <label for="aiTraveler">Kategori Wisatawan</label>
+              <select id="aiTraveler">
+                <option value="solo">Solo Traveler / Backpacker</option>
+                <option value="couple" selected>Pasangan / Bulan Madu</option>
+                <option value="family">Keluarga &amp; Anak-anak</option>
+                <option value="group">Rombongan Teman / Komunitas</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="ai-submit-btn" id="btnGenerateRoute">
+            <span>Rancang Rute Rekomendasi AI</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="ai-tab-content" id="tabChat" style="display: none;">
+        <div class="ai-chat-quick-tags">
+          <span class="quick-tag"
+            data-query="Apakah ombak ke Pulau Mbuang-Mbuang bulan Desember aman untuk anak balita?">Ombak Desember &amp;
+            Balita</span>
+          <span class="quick-tag"
+            data-query="Tolong rekomendasikan tempat sewa motor dekat Pelabuhan Banggai yang buka jam 6 pagi">Sewa Motor
+            Jam 6 Pagi</span>
+          <span class="quick-tag" data-query="Bagaimana rute ke Danau Ubur-Ubur Mbuang-Mbuang dari Luwuk?">Rute Danau
+            Ubur-Ubur</span>
+          <span class="quick-tag" data-query="Jadwal kapal cepat Luwuk ke Banggai dan harga tiketnya">Jadwal Kapal
+            Cepat</span>
+          <span class="quick-tag" data-query="Kuliner khas dan oleh-oleh wajib di Banggai Laut">Kuliner &amp;
+            Sinole</span>
+        </div>
+
+        <div class="ai-chat-history" id="aiChatHistory">
+          <div class="ai-message ai-bot">
+            <div class="ai-bubble">
+              Halo! Saya <strong>Si-PANDU AI</strong>. Tanyakan apa saja seputar rute pelayaran kapal, estimasi waktu
+              antar-pulau, objek wisata terbaik, atau biaya perjalanan di Kepulauan Banggai Laut.
+            </div>
+          </div>
+        </div>
+
+        <form class="ai-chat-input-row" id="aiChatForm">
+          <input type="text" id="aiChatInput" placeholder="Tanyakan rute kapal atau destinasi ke AI..."
+            autocomplete="off">
+          <button type="submit" id="btnSendChat" aria-label="Kirim Pesan">➔</button>
+        </form>
+      </div>
+
+      <div class="ai-result-container" id="aiResultContainer" style="display: none;">
+        <div class="ai-loading-state" id="aiLoadingState" style="display: none;">
+          <div class="ai-spinner"></div>
+          <p>AI sedang menganalisis jadwal kapal, estimasi waktu penyeberangan, dan rute terbaik...</p>
+        </div>
+
+        <div class="ai-output-card" id="aiOutputCard"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Ganti Rekomendasi Alternatif -->
+  <div class="ai-swap-modal-backdrop" id="aiSwapModal" aria-hidden="true">
+    <div class="ai-swap-dialog">
+      <div class="ai-swap-header">
+        <div>
+          <h4 id="swapModalTitle">Pilih Rekomendasi Alternatif</h4>
+          <p id="swapModalSubtitle">Ganti destinasi atau tempat makan untuk menyesuaikan rute liburan Anda</p>
+        </div>
+        <button type="button" class="ai-swap-close" id="aiSwapClose">✕</button>
+      </div>
+      <div class="ai-swap-list" id="aiSwapList"></div>
+    </div>
+  </div>
+
+  <!-- QUICK DETAIL WISATA MODAL -->
+  <div class="quick-detail-backdrop" id="quickDetailModal" aria-hidden="true"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastNotification" class="toast-notification" aria-live="polite"></div>
+
+  <!-- Leaflet Map Library & Main JavaScript -->
+  <script src="assets/js/leaflet.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>
