@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Destinasi Wisata | Si-PANDU Banggai Laut</title>
+  <link rel="icon" type="image/jpeg" href="assets/img/logo-banggai-laut.jpg">
+  <link rel="apple-touch-icon" href="assets/img/logo-banggai-laut.jpg">
+  <meta name="description" content="Katalog lengkap destinasi wisata bahari, danau & alam, budaya & sejarah, kuliner lokal, dan penginapan di Kabupaten Banggai Laut.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="clean-editorial-theme">
+
+  <!-- =====================================================
+       NAVIGATION BAR
+       ===================================================== -->
+  <header class="main-header" id="mainHeader">
+    <div class="nav-container">
+      <div class="nav-left">
+        <a href="index.html" class="nav-brand-wrap" aria-label="SI-PANDU Banggai Laut">
+          <img src="assets/img/logo-banggai-laut.jpg" alt="Logo Banggai Laut" class="nav-brand-img">
+          <span class="nav-brand-title">SI-PANDU</span>
+        </a>
+      </div>
+
+      <nav class="nav-menu-horizontal" id="navMenuHorizontal" aria-label="Menu Navigasi Utama">
+        <a href="index.html" class="nav-link-item" data-i18n="navHome">Beranda</a>
+        <a href="destinasi.html" class="nav-link-item active" data-i18n="navDestinasi">Destinasi</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="nav-lang" id="navLang">
+          <button type="button" class="lang-badge active" data-lang="id" aria-label="Bahasa Indonesia">ID</button>
+          <button type="button" class="lang-badge" data-lang="en" aria-label="English">EN</button>
+        </div>
+
+        <button class="nav-mobile-toggle" id="navToggle" aria-label="Buka navigasi menu" aria-expanded="false">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <aside class="nav-drawer" id="navDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-logo">
+        <img src="assets/img/logo-banggai-laut.jpg" alt="Logo Banggai Laut" class="drawer-brand-img">
+        <div>
+          <span class="logo-title">SI-PANDU</span>
+          <span class="logo-sub" data-i18n="logoSub">BANGGAI LAUT • THE SPIRIT OF BENGGAWI</span>
+        </div>
+      </div>
+      <button class="drawer-close-btn" id="drawerCloseBtn" aria-label="Tutup Menu">✕</button>
+    </div>
+
+    <nav class="drawer-nav" id="navLinks">
+      <a href="index.html" class="drawer-link" data-i18n="navHome">
+        <span class="link-idx">01</span> Beranda
+      </a>
+      <a href="destinasi.html" class="drawer-link active" data-i18n="navDestinasi">
+        <span class="link-idx">02</span> Destinasi
+      </a>
+    </nav>
+
+    <div class="drawer-footer">
+      <p class="drawer-office">Banggai, Kab. Banggai Laut, Sulawesi Tengah</p>
+      <p class="drawer-contact">disparbud@banggailautkab.go.id</p>
+      <a href="admin/login.html" class="drawer-admin-link">Portal Admin</a>
+    </div>
+  </aside>
+  <div class="nav-backdrop" id="navBackdrop"></div>
+
+  <!-- Subpage Hero Banner -->
+  <section class="subpage-hero">
+    <div class="subpage-overlay"></div>
+    <div class="subpage-content reveal-item">
+      <span class="section-subtitle" data-i18n="katalogHeroSubtitle">Katalog Lengkap Kepulauan</span>
+      <h1 data-i18n="katalogHeroTitle">Direktori Destinasi, Kuliner &amp; Penginapan</h1>
+      <p data-i18n="katalogHeroDesc">Jelajahi wisata bahari &amp; pantai, danau &amp; wisata alam, budaya &amp; sejarah, kuliner khas lokal, hingga rekomendasi penginapan dan hotel di Kabupaten Banggai Laut.</p>
+    </div>
+  </section>
+
+  <!-- Main Catalog Card -->
+  <main class="sipandu-page-container" style="margin-top: -36px; position: relative; z-index: 20;">
+    <div class="turtle-card-white reveal-item" id="katalogContentCard" style="margin-bottom: 50px;">
+
+      <!-- Pencarian & Filter 5 Kategori Resmi -->
+      <div class="ref-search-section" id="katalogFilterSection" style="padding: 10px 0 32px;">
+        <div class="ref-search-wrapper">
+
+          <div class="ref-search-pill" style="background: #f8fafc; border: 1.5px solid #cbd5e1; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Cari pantai, danau ubur-ubur, keraton, kuliner sinole, atau penginapan..."
+              data-i18n-ph="searchPlaceholder"
+              autocomplete="off"
+              aria-label="Cari destinasi wisata"
+            >
+          </div>
+
+          <!-- 5 Official Category Filter Pills -->
+          <div class="filter-pills-row" id="filterPillsRow" role="group" aria-label="Filter 5 Kategori Destinasi">
+            <button type="button" class="category-pill active" data-filter="all">
+              <span class="pill-dot"></span>
+              <span class="pill-text" data-i18n="catAll">Semua</span>
+            </button>
+            <button type="button" class="category-pill" data-filter="wisata-bahari-pantai">
+              <span class="pill-dot"></span>
+              <span class="pill-text" data-i18n="catBahari">Wisata Bahari &amp; Pantai</span>
+            </button>
+            <button type="button" class="category-pill" data-filter="danau-wisata-alam">
+              <span class="pill-dot"></span>
+              <span class="pill-text" data-i18n="catDanau">Danau &amp; Wisata Alam</span>
+            </button>
+            <button type="button" class="category-pill" data-filter="budaya-sejarah">
+              <span class="pill-dot"></span>
+              <span class="pill-text" data-i18n="catBudaya">Budaya &amp; Sejarah</span>
+            </button>
+            <button type="button" class="category-pill" data-filter="kuliner">
+              <span class="pill-dot"></span>
+              <span class="pill-text" data-i18n="catKuliner">Kuliner</span>
+            </button>
+            <button type="button" class="category-pill" data-filter="penginapan-hotel">
+              <span class="pill-dot"></span>
+              <span class="pill-text" data-i18n="catPenginapan">Penginapan / Hotel</span>
+            </button>
+          </div>
+
+          <div class="search-status-alert" id="searchStatusAlert" style="display: none;" role="status"></div>
+
+          <div style="text-align: center; margin-top: 10px;">
+            <span class="ref-pill-badge" id="destCountBadge" style="background: #f1f5f9; border-color: #e2e8f0; color: #64748b; font-weight: 700;">
+              Memuat Destinasi...
+            </span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Grid Seluruh Kartu Destinasi (Skeleton Loader saat Memuat API) -->
+      <div class="ref-four-grid" id="destinasiGrid">
+        <div class="bento-skeleton-card" aria-hidden="true"><div class="skel-media"></div><div class="skel-line lg"></div><div class="skel-line sm"></div><div class="skel-line md"></div></div>
+        <div class="bento-skeleton-card" aria-hidden="true"><div class="skel-media"></div><div class="skel-line lg"></div><div class="skel-line sm"></div><div class="skel-line md"></div></div>
+        <div class="bento-skeleton-card" aria-hidden="true"><div class="skel-media"></div><div class="skel-line lg"></div><div class="skel-line sm"></div><div class="skel-line md"></div></div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- =====================================================
+       FOOTER 4 KOLOM
+       ===================================================== -->
+  <footer class="turtle-footer-section">
+    <div class="sipandu-page-container">
+      <div class="turtle-footer-grid">
+        <div class="turtle-footer-col">
+          <div class="footer-brand-header">
+            <img src="assets/img/logo-banggai-laut.jpg" alt="Logo Banggai Laut" class="footer-brand-logo-img">
+            <div>
+              <div class="turtle-footer-brand">SI-PANDU BANGGAI LAUT</div>
+              <span class="footer-spirit-tagline">the spirit of benggawi</span>
+            </div>
+          </div>
+          <p id="footerAboutText" data-i18n="footerAbout">Sistem Informasi Pariwisata Terpadu resmi milik Dinas Pariwisata dan Kebudayaan Kabupaten Banggai Laut, Provinsi Sulawesi Tengah.</p>
+          <p id="footerAddressText">Jl. Keraton No. 1, Banggai, Kabupaten Banggai Laut</p>
+        </div>
+
+        <div class="turtle-footer-col">
+          <h4 data-i18n="footerNavTitle">Navigasi Lengkap</h4>
+          <ul>
+            <li><a href="index.html" data-i18n="navHome">Beranda</a></li>
+            <li><a href="destinasi.html" data-i18n="navDestinasi">Katalog Destinasi</a></li>
+            <li><a href="index.html#kontakPelabuhan" data-i18n="navHarbor">Kontak Pelabuhan</a></li>
+            <li><a href="index.html#mengenal" data-i18n="navAbout">Tentang Balut</a></li>
+            <li><a href="index.html#funFactsSection" data-i18n="navFacts">Fakta Menarik</a></li>
+            <li><a href="index.html#sambutan" data-i18n="navSambutan">Sambutan Kepala Dinas</a></li>
+          </ul>
+        </div>
+
+        <div class="turtle-footer-col">
+          <h4 data-i18n="footerCatTitle">Kategori Wisata</h4>
+          <ul>
+            <li><a href="destinasi.html?category=wisata-bahari-pantai" data-i18n="catBahari">Wisata Bahari &amp; Pantai</a></li>
+            <li><a href="destinasi.html?category=danau-wisata-alam" data-i18n="catDanau">Danau &amp; Wisata Alam</a></li>
+            <li><a href="destinasi.html?category=budaya-sejarah" data-i18n="catBudaya">Budaya &amp; Sejarah</a></li>
+            <li><a href="destinasi.html?category=kuliner" data-i18n="catKuliner">Kuliner</a></li>
+            <li><a href="destinasi.html?category=penginapan-hotel" data-i18n="catPenginapan">Penginapan / Hotel</a></li>
+          </ul>
+        </div>
+
+        <div class="turtle-footer-col">
+          <h4 data-i18n="footerOfficeTitle">Kontak Resmi Dinas</h4>
+          <p>Email: <span id="footerEmailText">disparbud@banggailautkab.go.id</span></p>
+          <p>Layanan Info: <span id="footerPhoneText">+62 822-9292-8800</span></p>
+          <p id="footerOfficeInfoText" data-i18n="footerOfficeInfo">Dinas Pariwisata &amp; Kebudayaan Kab. Banggai Laut</p>
+          <p style="margin-top: 8px;">
+            <a href="https://wa.me/6282292928800?text=Halo%20petugas%20Pelabuhan%20Luwuk%2C%20saya%20ingin%20menanyakan%20jadwal%20keberangkatan%20kapal%20terbaru%20menuju%20Banggai%20Laut." target="_blank" rel="noopener noreferrer" class="footer-harbor-wa-link" id="footerHarborWaLink" data-i18n="footerHarborWa">
+              💬 Info Kapal Pelabuhan Luwuk (WhatsApp)
+            </a>
+          </p>
+          <div style="margin-top: 14px;">
+            <a href="admin/login.html" class="turtle-pill-btn-outline-white" style="padding: 7px 16px; font-size: 0.72rem;" data-i18n="footerAdminLink">Portal Admin</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="turtle-footer-bottom">
+        <span id="secretAdminTrigger" data-i18n="footerRights">© 2026 Pemerintah Kabupaten Banggai Laut • Dinas Pariwisata dan Kebudayaan. All rights reserved.</span>
+        <span>Zona Waktu Indonesia Tengah (WITA / UTC+8) • Si-PANDU Portal</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Chatbot Asisten Wisata Si-PANDU -->
+  <button type="button" class="chatbot-fab-btn" id="chatbotToggleBtn" aria-label="Buka Chatbot Asisten Wisata Si-PANDU" aria-expanded="false">
+    <span class="chatbot-fab-icon" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+    </span>
+    <span class="chatbot-fab-label" data-i18n="chatbotTrigger">Tanya Si-PANDU</span>
+  </button>
+
+  <section class="chatbot-widget-window" id="chatbotWindow" aria-label="Chatbot Asisten Wisata Si-PANDU" aria-hidden="true">
+    <div class="chatbot-header">
+      <div class="chatbot-header-left">
+        <div class="chatbot-avatar">AI</div>
+        <div>
+          <h3 class="chatbot-title" data-i18n="chatbotTitle">Asisten Wisata Si-PANDU</h3>
+          <span class="chatbot-status"><span class="chatbot-online-dot"></span> <span data-i18n="chatbotStatus">Online • Siap membantu Anda</span></span>
+        </div>
+      </div>
+      <button type="button" class="chatbot-close-btn" id="chatbotCloseBtn" aria-label="Tutup Chatbot">✕</button>
+    </div>
+
+    <div class="chatbot-quick-chips" id="chatbotQuickChips">
+      <button type="button" class="chatbot-chip" data-query="Rekomendasi pantai terbaik di Banggai Laut?" data-i18n="chipBeach">Rekomendasi pantai?</button>
+      <button type="button" class="chatbot-chip" data-query="Info penginapan dan hotel di Banggai Laut?" data-i18n="chipStay">Info penginapan?</button>
+      <button type="button" class="chatbot-chip" data-query="Bagaimana cara ke Banggai Laut dan jadwal kapal dari Pelabuhan Luwuk?" data-i18n="chipAccess">Cara ke Banggai Laut?</button>
+    </div>
+
+    <div class="chatbot-messages" id="chatbotMessages" role="log" aria-live="polite"></div>
+
+    <form class="chatbot-input-bar" id="chatbotForm">
+      <input type="text" id="chatbotInput" placeholder="Tanyakan destinasi, kuliner, hotel, atau kontak pelabuhan..." data-i18n-ph="chatbotPlaceholder" autocomplete="off">
+      <button type="submit" id="chatbotSendBtn" aria-label="Kirim pesan">➔</button>
+    </form>
+  </section>
+
+  <!-- Quick Detail Destinasi Modal -->
+  <div class="quick-detail-backdrop" id="quickDetailModal" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div id="toastNotification" class="toast-notification" aria-live="polite"></div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

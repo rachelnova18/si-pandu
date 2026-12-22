@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin | Si-PANDU Banggai Laut</title>
+  <link rel="icon" type="image/jpeg" href="../assets/img/logo-banggai-laut.jpg">
+  <link rel="apple-touch-icon" href="../assets/img/logo-banggai-laut.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin-body">
+
+  <!-- TOPBAR ADMIN -->
+  <header class="admin-topbar">
+    <div class="admin-topbar-left">
+      <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle Sidebar">☰</button>
+      <div class="admin-brand" style="display: flex; align-items: center; gap: 12px;">
+        <img src="../assets/img/logo-banggai-laut.jpg" alt="Logo Banggai Laut" style="height: 38px; width: auto; border-radius: 6px; background: #ffffff; padding: 2px 5px; object-fit: contain; flex-shrink: 0;">
+        <div>
+          <span class="brand-title">Si-PANDU Admin Panel</span>
+          <span class="brand-sub">Dinas Pariwisata &amp; Kebudayaan Kabupaten Banggai Laut</span>
+        </div>
+      </div>
+      <div id="liveServerStatusBadge" style="margin-left: 16px; font-size: 0.8rem; display: flex; align-items: center; gap: 8px; background: rgba(0,0,0,0.3); padding: 5px 14px; border-radius: 9999px; border: 1px solid var(--admin-border);">
+        <span style="color: #94a3b8;">Memeriksa koneksi API...</span>
+      </div>
+    </div>
+
+    <div class="admin-topbar-right">
+      <div class="admin-clock-box">
+        <span>WITA:</span>
+        <strong id="adminLiveClock">00:00:00 WITA</strong>
+      </div>
+
+      <a href="../index.html" class="topbar-btn-web" target="_blank" rel="noopener noreferrer">
+        <span>Lihat Web Publik</span> ↗
+      </a>
+
+      <div class="admin-profile-pill">
+        <div class="admin-avatar">AD</div>
+        <span class="admin-role" id="adminNameDisplay">Admin Disparbud</span>
+      </div>
+
+      <button type="button" class="btn-logout" id="btnLogout">Keluar</button>
+    </div>
+  </header>
+
+  <!-- LAYOUT: SIDEBAR + MAIN CONTENT -->
+  <div class="admin-layout">
+
+    <!-- Sidebar Navigation (Sesuai Modul Admin Revisi) -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="sidebar-nav">
+        <span class="sidebar-section-title">Modul Pengelolaan</span>
+        <a class="sidebar-link active" data-tab="tabOverview">
+          <span class="link-num">01</span> Ringkasan &amp; Statistik
+        </a>
+        <a class="sidebar-link" data-tab="tabWisata">
+          <span class="link-num">02</span> Destinasi &amp; Kategori
+        </a>
+        <a class="sidebar-link" data-tab="tabHarbor">
+          <span class="link-num">03</span> Kontak Pelabuhan (WA)
+        </a>
+        <a class="sidebar-link" data-tab="tabSettings">
+          <span class="link-num">04</span> Pengaturan Situs
+        </a>
+        <a class="sidebar-link" data-tab="tabSystem">
+          <span class="link-num">05</span> Kontrak API &amp; Status
+        </a>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-status-tag">
+          <span class="status-indicator-dot"></span>
+          <span>Si-PANDU Versi Revisi</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="admin-main">
+
+      <!-- ===================================================
+           TAB 1: RINGKASAN & STATISTIK
+           =================================================== -->
+      <section class="admin-tab-pane active" id="tabOverview">
+        <div class="pane-header">
+          <div class="pane-title-group">
+            <h2>Pusat Pengelolaan Portal Si-PANDU</h2>
+            <p>Ringkasan katalog destinasi dwibahasa (5 kategori resmi), kontak WhatsApp pelabuhan, dan pengaturan sambutan situs.</p>
+          </div>
+          <div class="pane-header-actions">
+            <button type="button" class="btn-admin-action" onclick="switchAdminTab('tabWisata'); openWisataModal();">
+              + Tambah Destinasi
+            </button>
+            <button type="button" class="btn-admin-action" onclick="switchAdminTab('tabHarbor'); openHarborModal();">
+              + Tambah Kontak Pelabuhan
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-metrics-grid">
+          <div class="metric-card">
+            <div class="metric-top">
+              <span class="metric-label">Total Destinasi</span>
+              <span class="metric-badge">5 Kategori</span>
+            </div>
+            <div class="metric-num" id="statDestinasiCount">0</div>
+            <div class="metric-sub">Bahari, Danau, Budaya, Kuliner, &amp; Penginapan</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-top">
+              <span class="metric-label">Destinasi Unggulan</span>
+              <span class="metric-badge">Featured</span>
+            </div>
+            <div class="metric-num" id="statFeaturedCount">0</div>
+            <div class="metric-sub">Tampil otomatis di Hero Slider Beranda</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-top">
+              <span class="metric-label">Kontak Pelabuhan WA</span>
+              <span class="metric-badge">Click-to-Chat</span>
+            </div>
+            <div class="metric-num" id="statHarborCount">0</div>
+            <div class="metric-sub">Nomor resmi petugas pelabuhan aktif</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-top">
+              <span class="metric-label">Asisten Wisata AI</span>
+              <span class="metric-badge">Chatbot Web</span>
+            </div>
+            <div class="metric-num">ID / EN</div>
+            <div class="metric-sub">Floating Chatbot berbasis POST /api/chat</div>
+          </div>
+        </div>
+
+        <div class="admin-card-section">
+          <h3 class="section-box-title">Pintasan Cepat Manajemen</h3>
+          <div class="quick-actions-row">
+            <div class="quick-action-item" onclick="switchAdminTab('tabWisata'); openWisataModal();">
+              <h4>Tambah / Kelola Destinasi</h4>
+              <p>Kelola objek wisata, kuliner, dan hotel (ID/EN), unggah foto, atur kisaran harga &amp; penanda Unggulan (Featured).</p>
+            </div>
+            <div class="quick-action-item" onclick="switchAdminTab('tabHarbor'); openHarborModal();">
+              <h4>Kelola Kontak WhatsApp Pelabuhan</h4>
+              <p>Perbarui nomor WhatsApp petugas pelabuhan, keterangan rute singkat, jam layanan, dan pesan otomatis.</p>
+            </div>
+            <div class="quick-action-item" onclick="switchAdminTab('tabSettings')">
+              <h4>Edit Sambutan Kadis &amp; Kontak Footer</h4>
+              <p>Ubah foto, nama, teks sambutan Kepala Dinas (ID/EN), serta alamat &amp; email resmi pada footer situs.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================
+           TAB 2: MANAJEMEN DESTINASI & KATEGORI (CRUD)
+           =================================================== -->
+      <section class="admin-tab-pane" id="tabWisata">
+        <div class="pane-header">
+          <div class="pane-title-group">
+            <h2>Manajemen Destinasi &amp; 5 Kategori Resmi</h2>
+            <p>Tambah, ubah, unggah foto, tandai unggulan (<code>is_featured</code>), dan hapus data destinasi dalam versi ID &amp; EN.</p>
+          </div>
+          <div class="pane-header-actions">
+            <button type="button" class="btn-admin-action" onclick="openWisataModal()">
+              + Tambah Destinasi Baru
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-filter-bar" style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px;">
+          <input type="text" id="adminWisataSearch" class="admin-form-control" style="max-width: 320px;" placeholder="Cari nama destinasi, lokasi, harga..." oninput="renderWisataTable()">
+          <select id="adminWisataCategoryFilter" class="admin-form-control" style="max-width: 240px;" onchange="renderWisataTable()">
+            <option value="all">Semua Kategori (5)</option>
+            <option value="wisata-bahari-pantai">Wisata Bahari &amp; Pantai</option>
+            <option value="danau-wisata-alam">Danau &amp; Wisata Alam</option>
+            <option value="budaya-sejarah">Budaya &amp; Sejarah</option>
+            <option value="kuliner">Kuliner</option>
+            <option value="penginapan-hotel">Penginapan / Hotel</option>
+          </select>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="adminWisataTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Foto</th>
+                <th>Nama Destinasi (ID / EN)</th>
+                <th>Kategori</th>
+                <th>Lokasi</th>
+                <th>Kisaran Harga</th>
+                <th>Unggulan</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="adminWisataTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===================================================
+           TAB 3: MANAJEMEN KONTAK PELABUHAN / WHATSAPP (CRUD)
+           =================================================== -->
+      <section class="admin-tab-pane" id="tabHarbor">
+        <div class="pane-header">
+          <div class="pane-title-group">
+            <h2>Manajemen Kontak Pelabuhan / WhatsApp</h2>
+            <p>Pengganti tabel jadwal kapal statis. Kelola nomor WhatsApp resmi pelabuhan, keterangan rute singkat (ID/EN), jam layanan, dan pesan otomatis.</p>
+          </div>
+          <div class="pane-header-actions">
+            <button type="button" class="btn-admin-action" onclick="openHarborModal()">
+              + Tambah Kontak Pelabuhan
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="adminHarborTable">
+            <thead>
+              <tr>
+                <th>Nama Pelabuhan</th>
+                <th>Info Rute Singkat (ID / EN)</th>
+                <th>Nomor WhatsApp</th>
+                <th>Jam Layanan</th>
+                <th>Pesan Otomatis</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="adminHarborTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===================================================
+           TAB 4: MANAJEMEN PENGATURAN SITUS (SITE SETTINGS)
+           =================================================== -->
+      <section class="admin-tab-pane" id="tabSettings">
+        <div class="pane-header">
+          <div class="pane-title-group">
+            <h2>Manajemen Pengaturan Situs (<code>site_settings</code>)</h2>
+            <p>Kelola profil &amp; sambutan Kepala Dinas serta informasi kontak resmi instansi pada footer website.</p>
+          </div>
+        </div>
+
+        <form id="formSiteSettings" onsubmit="submitSiteSettings(event)">
+          <!-- Profil & Sambutan Kepala Dinas -->
+          <div class="admin-card-section" style="margin-bottom: 24px;">
+            <h3 class="section-box-title">1. Profil &amp; Sambutan Kepala Dinas</h3>
+            <div class="admin-form-row">
+              <div class="admin-form-group">
+                <label for="settingKadisName">Nama Kepala Dinas</label>
+                <input type="text" id="settingKadisName" class="admin-form-control" required>
+              </div>
+              <div class="admin-form-group">
+                <label for="settingKadisImage">URL Foto Kepala Dinas</label>
+                <input type="text" id="settingKadisImage" class="admin-form-control" placeholder="assets/img/kadin.png">
+              </div>
+            </div>
+            <div class="admin-form-group">
+              <label for="settingKadisImageFile">Atau Unggah Foto Baru Kepala Dinas</label>
+              <input type="file" id="settingKadisImageFile" class="admin-form-control" accept="image/*" onchange="handleSettingsPhotoUpload(this)">
+            </div>
+            <div class="admin-form-row">
+              <div class="admin-form-group">
+                <label for="settingKadisRoleId">Jabatan (Bahasa Indonesia)</label>
+                <input type="text" id="settingKadisRoleId" class="admin-form-control">
+              </div>
+              <div class="admin-form-group">
+                <label for="settingKadisRoleEn">Jabatan (English)</label>
+                <input type="text" id="settingKadisRoleEn" class="admin-form-control">
+              </div>
+            </div>
+            <div class="admin-form-row">
+              <div class="admin-form-group">
+                <label for="settingKadisTitleId">Judul Sambutan (ID)</label>
+                <input type="text" id="settingKadisTitleId" class="admin-form-control">
+              </div>
+              <div class="admin-form-group">
+                <label for="settingKadisTitleEn">Judul Sambutan (EN)</label>
+                <input type="text" id="settingKadisTitleEn" class="admin-form-control">
+              </div>
+            </div>
+            <div class="admin-form-group">
+              <label for="settingKadisQuoteId">Isi Sambutan Resmi (ID)</label>
+              <textarea id="settingKadisQuoteId" class="admin-form-control" rows="3"></textarea>
+            </div>
+            <div class="admin-form-group">
+              <label for="settingKadisQuoteEn">Isi Sambutan Resmi (EN)</label>
+              <textarea id="settingKadisQuoteEn" class="admin-form-control" rows="3"></textarea>
+            </div>
+          </div>
+
+          <!-- Kontak Resmi Dinas pada Footer -->
+          <div class="admin-card-section" style="margin-bottom: 24px;">
+            <h3 class="section-box-title">2. Informasi Kontak Resmi Dinas (Footer)</h3>
+            <div class="admin-form-group">
+              <label for="settingFooterAddress">Alamat Kantor Dinas</label>
+              <input type="text" id="settingFooterAddress" class="admin-form-control">
+            </div>
+            <div class="admin-form-row">
+              <div class="admin-form-group">
+                <label for="settingFooterEmail">Email Resmi</label>
+                <input type="email" id="settingFooterEmail" class="admin-form-control">
+              </div>
+              <div class="admin-form-group">
+                <label for="settingFooterPhone">Nomor Layanan Informasi / Telepon</label>
+                <input type="text" id="settingFooterPhone" class="admin-form-control">
+              </div>
+            </div>
+            <div class="admin-form-row">
+              <div class="admin-form-group">
+                <label for="settingFooterInfoId">Keterangan Instansi (ID)</label>
+                <input type="text" id="settingFooterInfoId" class="admin-form-control">
+              </div>
+              <div class="admin-form-group">
+                <label for="settingFooterInfoEn">Keterangan Instansi (EN)</label>
+                <input type="text" id="settingFooterInfoEn" class="admin-form-control">
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-admin-submit">Simpan Pengaturan Situs (PUT /api/admin/settings) ➔</button>
+        </form>
+      </section>
+
+      <!-- ===================================================
+           TAB 5: KONTRAK API & STATUS SISTEM
+           =================================================== -->
+      <section class="admin-tab-pane" id="tabSystem">
+        <div class="pane-header">
+          <div class="pane-title-group">
+            <h2>Status Integrasi &amp; Kontrak REST API (Versi Revisi)</h2>
+            <p>Daftar endpoint standar antara Frontend (Rachel) dan Backend PostgreSQL (Bilkis).</p>
+          </div>
+        </div>
+
+        <div class="admin-card-section" style="margin-bottom: 24px;">
+          <h3 class="section-box-title">Status Koneksi Backend</h3>
+          <div id="tabSystemStatusDisplay" style="padding: 16px; background: rgba(0,0,0,0.22); border-radius: 12px; font-size: 0.9rem; color: #cbd5e1;">
+            Memeriksa status server...
+          </div>
+        </div>
+
+        <div class="admin-card-section">
+          <h3 class="section-box-title">Kontrak REST API yang Dikonsumsi Frontend</h3>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Endpoint</th>
+                  <th>Akses</th>
+                  <th>Fungsi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>GET</code></td><td><code>/api/categories</code></td><td>Publik</td><td>Mengambil 5 kategori resmi destinasi (ID &amp; EN)</td></tr>
+                <tr><td><code>GET</code></td><td><code>/api/destinations</code></td><td>Publik</td><td>Daftar destinasi (mendukung <code>?category=</code> &amp; <code>?search=</code>)</td></tr>
+                <tr><td><code>GET</code></td><td><code>/api/destinations/:id</code></td><td>Publik</td><td>Detail satu destinasi berdasarkan ID</td></tr>
+                <tr><td><code>GET</code></td><td><code>/api/harbor-contacts</code></td><td>Publik</td><td>Daftar kontak WhatsApp resmi pelabuhan</td></tr>
+                <tr><td><code>GET</code></td><td><code>/api/settings</code></td><td>Publik</td><td>Sambutan Kepala Dinas &amp; kontak footer</td></tr>
+                <tr><td><code>POST</code></td><td><code>/api/chat</code></td><td>Publik</td><td>Floating Chatbot Asisten Wisata berbasis AI</td></tr>
+                <tr><td><code>POST</code></td><td><code>/api/admin/login</code></td><td>Admin</td><td>Autentikasi admin &amp; token akses</td></tr>
+                <tr><td><code>POST/PUT/DELETE</code></td><td><code>/api/admin/destinations</code></td><td>Admin</td><td>CRUD destinasi + upload foto + <code>is_featured</code></td></tr>
+                <tr><td><code>POST/PUT/DELETE</code></td><td><code>/api/admin/harbor-contacts</code></td><td>Admin</td><td>CRUD kontak WhatsApp pelabuhan</td></tr>
+                <tr><td><code>PUT</code></td><td><code>/api/admin/settings</code></td><td>Admin</td><td>Update sambutan Kepala Dinas &amp; kontak dinas</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- =====================================================
+       MODAL CRUD: DESTINASI (destinations)
+       ===================================================== -->
+  <div class="admin-modal-backdrop" id="wisataModalBackdrop">
+    <div class="admin-modal-dialog" style="max-width: 820px; max-height: 90vh; overflow-y: auto;">
+      <div class="admin-modal-header">
+        <div>
+          <h3 id="wisataModalTitle">Tambah Destinasi Baru</h3>
+          <p style="color: var(--text-dim); font-size: 0.82rem; margin-top: 2px;">Lengkapi data dwibahasa (ID/EN), kategori resmi, kisaran harga, fasilitas, foto, dan status unggulan.</p>
+        </div>
+        <button type="button" class="admin-modal-close" onclick="closeWisataModal()">✕</button>
+      </div>
+      <div class="admin-modal-body">
+        <form id="formWisataModal" onsubmit="submitWisataModal(event)">
+          <input type="hidden" id="modalWisataId">
+
+          <div class="admin-form-row">
+            <div class="admin-form-group">
+              <label for="modalTitleId">Judul / Nama Tempat (ID) *</label>
+              <input type="text" id="modalTitleId" class="admin-form-control" required placeholder="Contoh: Pasir Timbul Lambangan Pauno">
+            </div>
+            <div class="admin-form-group">
+              <label for="modalTitleEn">Judul / Nama Tempat (EN)</label>
+              <input type="text" id="modalTitleEn" class="admin-form-control" placeholder="Contoh: Lambangan Pauno Emerged Sandbar">
+            </div>
+          </div>
+
+          <div class="admin-form-row">
+            <div class="admin-form-group">
+              <label for="modalCategoryId">Kategori Resmi *</label>
+              <select id="modalCategoryId" class="admin-form-control" required>
+                <option value="1">1. Wisata Bahari &amp; Pantai</option>
+                <option value="2">2. Danau &amp; Wisata Alam</option>
+                <option value="3">3. Budaya &amp; Sejarah</option>
+                <option value="4">4. Kuliner</option>
+                <option value="5">5. Penginapan / Hotel</option>
+              </select>
+            </div>
+            <div class="admin-form-group">
+              <label for="modalLocation">Lokasi *</label>
+              <input type="text" id="modalLocation" class="admin-form-control" required placeholder="Contoh: Kec. Bokan Kepulauan / Kec. Banggai">
+            </div>
+          </div>
+
+          <div class="admin-form-group">
+            <label for="modalDescId">Deskripsi (Bahasa Indonesia) *</label>
+            <textarea id="modalDescId" class="admin-form-control" rows="3" required placeholder="Deskripsi lengkap objek wisata, kuliner, atau penginapan..."></textarea>
+          </div>
+
+          <div class="admin-form-group">
+            <label for="modalDescEn">Deskripsi (English)</label>
+            <textarea id="modalDescEn" class="admin-form-control" rows="2" placeholder="English description..."></textarea>
+          </div>
+
+          <div class="admin-form-row">
+            <div class="admin-form-group">
+              <label for="modalPriceRange">Kisaran Harga / HTM (<code>price_range</code>)</label>
+              <input type="text" id="modalPriceRange" class="admin-form-control" placeholder="Contoh: Rp 25.000 - Rp 60.000 / porsi atau Rp 250.000 / malam">
+            </div>
+            <div class="admin-form-group">
+              <label for="modalContactNumber">Nomor WhatsApp Kontak (<code>contact_number</code>)</label>
+              <input type="text" id="modalContactNumber" class="admin-form-control" placeholder="6282292928800">
+            </div>
+          </div>
+
+          <div class="admin-form-row">
+            <div class="admin-form-group">
+              <label for="modalFacilities">Fasilitas (pisahkan dengan koma)</label>
+              <input type="text" id="modalFacilities" class="admin-form-control" placeholder="Contoh: AC, WiFi Gratis, Parkir Luas, Pemandu Lokal">
+            </div>
+            <div class="admin-form-group">
+              <label for="modalGoogleMapsUrl">Link Google Maps (<code>google_maps_url</code>)</label>
+              <input type="url" id="modalGoogleMapsUrl" class="admin-form-control" placeholder="https://maps.app.goo.gl/... (opsional)">
+            </div>
+          </div>
+
+          <div class="admin-form-row">
+            <div class="admin-form-group">
+              <label for="modalImageUrl">URL Foto (<code>image_url</code>)</label>
+              <input type="text" id="modalImageUrl" class="admin-form-control" placeholder="assets/img/hero-banggai-1.jpg atau https://...">
+            </div>
+            <div class="admin-form-group">
+              <label for="modalImageFile">Atau Unggah File Foto</label>
+              <input type="file" id="modalImageFile" class="admin-form-control" accept="image/*" onchange="handleDestinationPhotoUpload(this)">
+            </div>
+          </div>
+
+          <div class="admin-form-group" style="margin-top: 8px;">
+            <label style="display: inline-flex; align-items: center; gap: 10px; cursor: pointer;">
+              <input type="checkbox" id="modalIsFeatured">
+              <span><strong>Tandai sebagai Destinasi Unggulan (<code>is_featured</code>)</strong> — ditampilkan pada Hero Slider Beranda</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-admin-submit" style="margin-top: 12px;">
+            Simpan Destinasi ➔
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       MODAL CRUD: KONTAK PELABUHAN WHATSAPP (harbor_contacts)
+       ===================================================== -->
+  <div class="admin-modal-backdrop" id="harborModalBackdrop">
+    <div class="admin-modal-dialog" style="max-width: 720px; max-height: 90vh; overflow-y: auto;">
+      <div class="admin-modal-header">
+        <div>
+          <h3 id="harborModalTitle">Tambah Kontak Pelabuhan (WhatsApp)</h3>
+          <p style="color: var(--text-dim); font-size: 0.82rem; margin-top: 2px;">Data ini ditampilkan pada seksi Kontak Pelabuhan dan dirujuk oleh Chatbot AI.</p>
+        </div>
+        <button type="button" class="admin-modal-close" onclick="closeHarborModal()">✕</button>
+      </div>
+      <div class="admin-modal-body">
+        <form id="formHarborModal" onsubmit="submitHarborModal(event)">
+          <input type="hidden" id="modalHarborId">
+
+          <div class="admin-form-group">
+            <label for="modalHarborName">Nama Pelabuhan (<code>harbor_name</code>) *</label>
+            <input type="text" id="modalHarborName" class="admin-form-control" required placeholder="Contoh: Pelabuhan Rakyat Luwuk (Kapal Cepat)">
+          </div>
+
+          <div class="admin-form-row">
+            <div class="admin-form-group">
+              <label for="modalHarborWa">Nomor WhatsApp Resmi (<code>whatsapp_number</code>) *</label>
+              <input type="text" id="modalHarborWa" class="admin-form-control" required placeholder="6282292928800 (diawali 62)">
+            </div>
+            <div class="admin-form-group">
+              <label for="modalHarborHours">Jam Layanan (<code>service_hours</code>)</label>
+              <input type="text" id="modalHarborHours" class="admin-form-control" placeholder="07:00 – 17:00 WITA (Setiap Hari)">
+            </div>
+          </div>
+
+          <div class="admin-form-group">
+            <label for="modalHarborRouteId">Keterangan Rute Singkat — ID (<code>route_info_id</code>) *</label>
+            <input type="text" id="modalHarborRouteId" class="admin-form-control" required placeholder="Contoh: Penyeberangan Luwuk ⇄ Pelabuhan Banggai (~2,5 jam)">
+          </div>
+
+          <div class="admin-form-group">
+            <label for="modalHarborRouteEn">Keterangan Rute Singkat — EN (<code>route_info_en</code>)</label>
+            <input type="text" id="modalHarborRouteEn" class="admin-form-control" placeholder="Contoh: Luwuk ⇄ Banggai Harbor crossing (~2.5 hours)">
+          </div>
+
+          <div class="admin-form-group">
+            <label for="modalHarborMessage">Teks Pesan WhatsApp Otomatis (<code>default_message</code>) *</label>
+            <textarea id="modalHarborMessage" class="admin-form-control" rows="2" required placeholder="Halo petugas pelabuhan, saya ingin menanyakan jadwal kapal terbaru menuju Banggai Laut."></textarea>
+          </div>
+
+          <button type="submit" class="btn-admin-submit" style="margin-top: 12px;">
+            Simpan Kontak Pelabuhan ➔
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="admin-toast" id="adminToast">Perubahan berhasil disimpan.</div>
+
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>
