@@ -452,8 +452,7 @@ ${harborContext}`;
     ];
 
     const aiRes = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
-      {
+`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,      {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -464,7 +463,9 @@ ${harborContext}`;
     );
 
     if (!aiRes.ok) {
-      return res.json({ reply: '', source: 'fallback_ai_error' });
+      const errText = await aiRes.text();
+      console.error('Gemini API error:', aiRes.status, errText);
+      return res.json({ reply: '', source: 'fallback_ai_error', status: aiRes.status, detail: errText });
     }
 
     const aiData = await aiRes.json();
